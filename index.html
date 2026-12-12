@@ -1,314 +1,274 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f8f3ec">
-  <meta name="description" content="ZENVO brings together thoughtfully selected fashion, home, men's lifestyle and stationery essentials.">
-  <title>ZENVO — Everything. Elevated.</title>
+  <meta name="theme-color" content="#f6f4ef">
+  <meta name="description" content="ZENVO — thoughtful collections for everyday life. Your choices. Your pace. Always.">
+  <title>ZENVO — Not pushed to buy. Happy to choose.</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 
 <body>
-
-  <!-- ANNOUNCEMENT -->
   <div class="announcement">
     YOUR CHOICES. YOUR PACE. ALWAYS.
   </div>
 
-  <!-- HEADER -->
-  <header class="header">
-    <a href="#home" class="logo">ZENVO<span>.</span></a>
+  <header class="site-header">
+    <a class="logo" href="#home" aria-label="ZENVO home">ZENVO<span>.</span></a>
 
-    <nav class="navigation">
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav">
       <a href="#home">Home</a>
-      <a href="#categories">Collections</a>
-      <a href="#products">Discover</a>
-      <a href="#about">Our Philosophy</a>
+      <a href="#collections">Collections</a>
+      <a href="#discover">Discover</a>
+      <a href="#philosophy">Our Philosophy</a>
     </nav>
 
-    <div class="header-actions">
-      <button class="icon-button" id="searchButton" aria-label="Search">
-        &#9906;
-      </button>
-
-      <button class="cart-button" id="cartButton">
-        Bag (<span id="cartCount">0</span>)
-      </button>
-
-      <button class="menu-button" id="menuButton" aria-label="Open menu">
-        ☰
-      </button>
-    </div>
+    <button class="bag-button" id="bagButton" aria-label="Shopping bag">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 8h14l1 13H4L5 8Z"/>
+        <path d="M9 9V6a3 3 0 0 1 6 0v3"/>
+      </svg>
+      <span class="bag-count">0</span>
+    </button>
   </header>
 
   <main>
-
     <!-- HERO -->
-    <section class="hero" id="home">
-
-      <div class="hero-content">
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
         <p class="eyebrow">WELCOME TO ZENVO</p>
-
-        <h1>
-          Not pushed to buy.<br>
-          <span>Happy to choose.</span>
-        </h1>
-
+        <h1>Not pushed to buy.<br><em>Happy to choose.</em></h1>
         <p class="hero-description">
-          Discover products that fit your lifestyle.
-          Explore freely, take your time and choose
-          what truly feels right for you.
+          Discover products that fit your lifestyle. Explore freely,
+          take your time and choose what truly feels right for you.
         </p>
-
-        <a href="#categories" class="primary-button">
-          Discover ZENVO <span>→</span>
-        </a>
-
-        <p class="hero-note">
-          Your choices. Your pace. Always.
-        </p>
+        <a class="text-link" href="#collections">Discover ZENVO <span>↗</span></a>
+        <p class="hero-note">Your choices. Your pace. Always.</p>
       </div>
 
-      <div class="hero-image">
-        <img
-          src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1400&q=85"
-          alt="Elegant lifestyle product photography"
-        >
-        <div class="hero-image-caption">
-          <span>THE ZENVO EDIT</span>
-          <span>01 / 04</span>
+      <div class="hero-visual">
+        <div class="hero-image-frame">
+          <img
+            src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=1200&q=85"
+            alt="Minimal modern smartwatch"
+          >
+          <div class="image-caption">
+            <span>THE ZENVO EDIT</span>
+            <span>01 / 04</span>
+          </div>
         </div>
+        <p class="hero-image-note">A considered edit of everyday essentials.</p>
       </div>
-
     </section>
 
-    <!-- BRAND PROMISE -->
-    <section class="brand-promise">
-      <p>
-        HONEST PRODUCTS
-        <span>✦</span>
-        THOUGHTFUL CHOICES
-        <span>✦</span>
-        SHOP WITHOUT PRESSURE
-      </p>
+    <section class="feature-strip">
+      <p>HONEST PRODUCTS <span>•</span> THOUGHTFUL CHOICES <span>•</span> SHOP WITHOUT PRESSURE</p>
+      <small>CURATED FOR EVERYDAY LIFE</small>
     </section>
 
     <!-- COLLECTIONS -->
-    <section class="categories section" id="categories">
-
+    <section class="collections section-wrap" id="collections">
       <div class="section-heading">
-        <p class="eyebrow">CURATED FOR EVERYDAY LIFE</p>
-        <h2>Explore Our Collections</h2>
+        <div>
+          <p class="eyebrow">A WORLD OF EVERYDAY POSSIBILITIES</p>
+          <h2>Explore Our <em>Collections</em></h2>
+        </div>
         <p>Four worlds. One destination.</p>
       </div>
 
-      <div class="category-grid">
-
-        <a href="#products" class="category-card"
-           data-category="Fashion">
-          <img
-            src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85"
-            alt="Fashion and accessories"
-          >
-          <div class="category-overlay">
-            <span>01 / STYLE</span>
-            <h3>Fashion</h3>
-            <p>Accessories and everyday style.</p>
-            <span class="category-link">Explore collection →</span>
+      <div class="collection-grid">
+        <a class="collection-card" href="#discover" data-category="fashion">
+          <div class="collection-image">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85" alt="Fashion and personal style">
+            <span class="collection-number">01 / STYLE</span>
+          </div>
+          <div class="collection-info">
+            <div>
+              <p class="category-label">FASHION</p>
+              <h3>Accessories and everyday style</h3>
+            </div>
+            <span class="collection-link">Explore collection ↗</span>
           </div>
         </a>
 
-        <a href="#products" class="category-card"
-           data-category="Home">
-          <img
-            src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85"
-            alt="Beautiful modern home interior"
-          >
-          <div class="category-overlay">
-            <span>02 / LIVING</span>
-            <h3>Home</h3>
-            <p>Make your space feel like yours.</p>
-            <span class="category-link">Explore collection →</span>
+        <a class="collection-card" href="#discover" data-category="home">
+          <div class="collection-image">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85" alt="Calm and thoughtfully styled living room">
+            <span class="collection-number">02 / LIVING</span>
+          </div>
+          <div class="collection-info">
+            <div>
+              <p class="category-label">HOME</p>
+              <h3>Make your space feel like yours</h3>
+            </div>
+            <span class="collection-link">Explore collection ↗</span>
           </div>
         </a>
 
-        <a href="#products" class="category-card"
-           data-category="Men">
-          <img
-            src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=900&q=85"
-            alt="Men's lifestyle and fashion"
-          >
-          <div class="category-overlay">
-            <span>03 / EVERYDAY</span>
-            <h3>Men</h3>
-            <p>Essentials for everyday life.</p>
-            <span class="category-link">Explore collection →</span>
+        <a class="collection-card" href="#discover" data-category="men">
+          <div class="collection-image">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85" alt="Minimal black everyday T-shirt">
+            <span class="collection-number">03 / EVERYDAY</span>
+          </div>
+          <div class="collection-info">
+            <div>
+              <p class="category-label">MEN</p>
+              <h3>Essentials for everyday life</h3>
+            </div>
+            <span class="collection-link">Explore collection ↗</span>
           </div>
         </a>
 
-        <a href="#products" class="category-card"
-           data-category="Stationery">
-          <img
-            src="https://images.unsplash.com/photo-1455390582262-044c611b8a1e?auto=format&fit=crop&w=900&q=85"
-            alt="Notebook and stationery"
-          >
-          <div class="category-overlay">
-            <span>04 / CREATE</span>
-            <h3>Stationery</h3>
-            <p>Tools for ideas and creativity.</p>
-            <span class="category-link">Explore collection →</span>
+        <a class="collection-card" href="#discover" data-category="stationery">
+          <div class="collection-image">
+            <img src="https://images.unsplash.com/photo-1455390582262-044c104e?auto=format&fit=crop&w=900&q=85" alt="Notebook and stationery for creative ideas">
+            <span class="collection-number">04 / CREATE</span>
+          </div>
+          <div class="collection-info">
+            <div>
+              <p class="category-label">STATIONERY</p>
+              <h3>Tools for ideas and creativity</h3>
+            </div>
+            <span class="collection-link">Explore collection ↗</span>
           </div>
         </a>
-
       </div>
     </section>
 
-    <!-- PRODUCTS -->
-    <section class="products section" id="products">
-
-      <div class="section-heading">
-        <p class="eyebrow">THE ZENVO SELECTION</p>
-        <h2>Discover Something Special</h2>
-        <p>Take your time. Find what feels right.</p>
-      </div>
-
-      <div class="product-grid" id="productGrid">
-        <div class="empty-products">
-          <p>THE COLLECTION IS TAKING SHAPE</p>
+    <!-- DISCOVER -->
+    <section class="discover-section" id="discover">
+      <div class="discover-inner section-wrap">
+        <div>
+          <p class="eyebrow">THE ZENVO SELECTION</p>
+          <h2>Discover Something <em>Special.</em></h2>
+          <p>Take your time. Find what feels right.</p>
+        </div>
+        <div class="coming-card">
+          <span class="coming-dot"></span>
+          <p class="eyebrow">THE COLLECTION IS TAKING SHAPE</p>
           <h3>Something thoughtful is coming.</h3>
-          <span>Our first collection is being carefully selected.</span>
+          <p>Our first collection is being carefully selected. We're taking the time to get the details right.</p>
+          <span class="coming-status">PRODUCTS COMING SOON</span>
         </div>
       </div>
-
     </section>
 
-    <!-- BENEFITS -->
-    <section class="benefits">
-
-      <div class="benefit">
-        <span>◇</span>
-        <h3>Honest Details</h3>
-        <p>Know what you're choosing.</p>
+    <!-- TRUST PILLARS -->
+    <section class="pillars section-wrap">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">A BETTER WAY TO BROWSE</p>
+          <h2>Small things.<br><em>Big difference.</em></h2>
+        </div>
+        <p>Good shopping should feel clear, calm and comfortable.</p>
       </div>
 
-      <div class="benefit">
-        <span>♡</span>
-        <h3>Freedom to Choose</h3>
-        <p>No pressure. No unnecessary urgency.</p>
+      <div class="pillar-grid">
+        <article class="pillar">
+          <span>01</span>
+          <h3>Honest Details</h3>
+          <p>Know what you're choosing.</p>
+        </article>
+        <article class="pillar">
+          <span>02</span>
+          <h3>Freedom to Choose</h3>
+          <p>No pressure. No unnecessary urgency.</p>
+        </article>
+        <article class="pillar">
+          <span>03</span>
+          <h3>Thoughtful Selection</h3>
+          <p>Products chosen with care.</p>
+        </article>
+        <article class="pillar">
+          <span>04</span>
+          <h3>Customer Care</h3>
+          <p>We're here when you need us.</p>
+        </article>
       </div>
-
-      <div class="benefit">
-        <span>✧</span>
-        <h3>Thoughtful Selection</h3>
-        <p>Products chosen with care.</p>
-      </div>
-
-      <div class="benefit">
-        <span>◎</span>
-        <h3>Customer Care</h3>
-        <p>We're here when you need us.</p>
-      </div>
-
     </section>
 
     <!-- PHILOSOPHY -->
-    <section class="about section" id="about">
-
-      <div class="about-content">
+    <section class="promise-section" id="philosophy">
+      <div class="promise-content">
         <p class="eyebrow">THE ZENVO PROMISE</p>
-
-        <h2>
-          Shopping should feel good.<br>
-          <span>Not pressured.</span>
-        </h2>
-
+        <h2>Shopping should feel good.<br><em>Not pressured.</em></h2>
         <p>
-          We believe customers deserve honest information,
-          freedom of choice and a comfortable shopping
-          experience.
+          We believe you deserve honest information, the freedom to make
+          your own choices, and a comfortable shopping experience.
+          No rush. No pressure. Just a better way to discover things you love.
         </p>
-
-        <p>
-          At ZENVO, your satisfaction matters more than
-          making a quick sale.
-        </p>
-
-        <a href="#contact" class="text-link">
-          Discover our philosophy →
-        </a>
+        <a class="text-link light-link" href="#commitment">Discover our philosophy ↗</a>
       </div>
+    </section>
 
-      <div class="about-commitment">
-        <p class="eyebrow">OUR COMMITMENT</p>
-
-        <div class="commitment-item">
-          <span>◇</span>
-          <h3>Honesty</h3>
-        </div>
-
-        <div class="commitment-item">
-          <span>♡</span>
-          <h3>Freedom</h3>
-        </div>
-
-        <div class="commitment-item">
-          <span>✧</span>
-          <h3>Customer Care</h3>
-        </div>
+    <!-- COMMITMENT -->
+    <section class="commitment section-wrap" id="commitment">
+      <p class="eyebrow">OUR COMMITMENT</p>
+      <h2>What we stand for.</h2>
+      <div class="commitment-list">
+        <div><span>01</span><h3>Honesty</h3><p>Clear information. No misleading promises.</p></div>
+        <div><span>02</span><h3>Freedom</h3><p>Your decision, at your own pace.</p></div>
+        <div><span>03</span><h3>Customer Care</h3><p>Respect and support at every step.</p></div>
       </div>
-
     </section>
 
     <!-- CONTACT -->
-    <section class="contact section" id="contact">
-      <p class="eyebrow">WE'D LOVE TO HEAR FROM YOU</p>
-      <h2>Every good experience begins with trust.</h2>
-      <p>
-        Questions, feedback or suggestions?
-        Our customer support details will be available
-        before the store launches.
-      </p>
+    <section class="contact-section">
+      <div class="section-wrap contact-inner">
+        <div>
+          <p class="eyebrow">WE'D LOVE TO HEAR FROM YOU</p>
+          <h2>Every good experience<br>begins with <em>trust.</em></h2>
+        </div>
+        <p>
+          Our customer support details will be published here before
+          the store launches. We want you to know exactly how to reach
+          us before placing an order.
+        </p>
+      </div>
     </section>
-
   </main>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-
-    <div class="footer-main">
-      <div>
-        <a href="#home" class="logo">ZENVO<span>.</span></a>
-        <p>Not pushed to buy. Happy to choose.</p>
+  <footer class="site-footer">
+    <div class="footer-main section-wrap">
+      <div class="footer-brand">
+        <a class="logo footer-logo" href="#home">ZENVO<span>.</span></a>
+        <p>Not pushed to buy.<br>Happy to choose.</p>
       </div>
 
       <div class="footer-links">
-        <a href="#categories">Collections</a>
-        <a href="#about">About ZENVO</a>
-        <a href="#contact">Contact</a>
+        <div>
+          <p class="footer-heading">EXPLORE</p>
+          <a href="#collections">Collections</a>
+          <a href="#philosophy">About ZENVO</a>
+        </div>
+        <div>
+          <p class="footer-heading">CONNECT</p>
+          <a href="#discover">Discover</a>
+          <a href="#commitment">Our commitment</a>
+        </div>
       </div>
     </div>
 
-    <div class="footer-bottom">
+    <div class="footer-bottom section-wrap">
       <p>© <span id="year"></span> ZENVO. All rights reserved.</p>
-      <p>EVERYTHING. ELEVATED.</p>
+      <p class="footer-motto">EVERYTHING. ELEVATED.</p>
+      <p class="preview-notice">Development preview. Products and checkout are not yet available.</p>
     </div>
-
-    <p class="disclaimer">
-      Development preview. Products and checkout are not yet available.
-    </p>
-
   </footer>
 
-  <div class="toast" id="toast" role="status"></div>
-
-  <script src="script.js"></script>
-
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
