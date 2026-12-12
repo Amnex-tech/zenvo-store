@@ -1,70 +1,60 @@
 
-const menuToggle = document.getElementById("menuToggle");
-const mainNav = document.getElementById("mainNav");
-const bagButton = document.getElementById("bagButton");
-const toast = document.getElementById("toast");
+document.addEventListener("DOMContentLoaded", () => {
 
-let toastTimer;
+  // MOBILE NAVIGATION
+  const menuToggle = document.getElementById("menuToggle");
+  const mainNav = document.getElementById("mainNav");
 
-function showToast(message) {
-  toast.textContent = message;
-  toast.classList.add("show");
+  if (menuToggle && mainNav) {
 
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    toast.classList.remove("show");
-  }, 2800);
-}
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
 
-// Mobile navigation
-menuToggle.addEventListener("click", () => {
-  const isOpen = mainNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close menu" : "Open menu"
+      );
 
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-  menuToggle.setAttribute(
-    "aria-label",
-    isOpen ? "Close navigation" : "Open navigation"
-  );
-});
-
-mainNav.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    mainNav.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Open navigation");
-  });
-});
-
-// Shopping bag is intentionally inactive until checkout launches
-bagButton.addEventListener("click", () => {
-  showToast("Our shopping experience is being prepared. Checkout is not available yet.");
-});
-
-// Collection links
-document.querySelectorAll(".collection-card").forEach(card => {
-  card.addEventListener("click", event => {
-    event.preventDefault();
-
-    const category = card.dataset.category;
-
-    const categoryNames = {
-      fashion: "Fashion",
-      home: "Home & Living",
-      men: "Men's Lifestyle",
-      stationery: "Stationery"
-    };
-
-    showToast(
-      `${categoryNames[category]} is being carefully curated. Coming soon.`
-    );
-
-    // Scroll to the collection preview
-    document.getElementById("discover").scrollIntoView({
-      behavior: "smooth",
-      block: "start"
+      menuToggle.textContent = isOpen ? "✕" : "☰";
     });
-  });
-});
 
-// Current year in footer
-document.getElementById("year").textContent = new Date().getFullYear();
+    // Close menu after selecting a link
+    mainNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open menu");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // Close menu with Escape
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open menu");
+        menuToggle.textContent = "☰";
+      }
+    });
+
+    // Close mobile menu when switching to desktop
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 760) {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open menu");
+        menuToggle.textContent = "☰";
+      }
+    });
+  }
+
+  // AUTOMATIC COPYRIGHT YEAR
+  const year = document.getElementById("year");
+
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+
+});
