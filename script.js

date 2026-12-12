@@ -1,60 +1,217 @@
-
-document.addEventListener("DOMContentLoaded", () => {
-
-  // MOBILE NAVIGATION
-  const menuToggle = document.getElementById("menuToggle");
-  const mainNav = document.getElementById("mainNav");
-
-  if (menuToggle && mainNav) {
-
-    menuToggle.addEventListener("click", () => {
-      const isOpen = mainNav.classList.toggle("open");
-
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close menu" : "Open menu"
-      );
-
-      menuToggle.textContent = isOpen ? "✕" : "☰";
-    });
-
-    // Close menu after selecting a link
-    mainNav.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        mainNav.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open menu");
-        menuToggle.textContent = "☰";
-      });
-    });
-
-    // Close menu with Escape
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") {
-        mainNav.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open menu");
-        menuToggle.textContent = "☰";
-      }
-    });
-
-    // Close mobile menu when switching to desktop
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 760) {
-        mainNav.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open menu");
-        menuToggle.textContent = "☰";
-      }
-    });
+// ADD YOUR MEESHO RESELLING PRODUCTS HERE
+const products = [
+  {
+    id: 1,
+    name: "Minimalist Chrono Watch",
+    category: "Fashion",
+    price: 699,
+    desc: "Matte dial with soft silicone strap. Clean everyday elegance.",
+    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id: 2,
+    name: "705 Heavyweight Cotton Tee",
+    category: "Men",
+    price: 499,
+    desc: "100% combed cotton, relaxed drop-shoulder fit in jet black.",
+    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id: 3,
+    name: "Nordic Ceramic Vase Set",
+    category: "Home",
+    price: 549,
+    desc: "Matte textured finish for dried pampas or fresh stems.",
+    image: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id: 4,
+    name: "Linen Hardcover Journal",
+    category: "Stationery",
+    price: 349,
+    desc: "160 GSM ivory fountain-pen friendly pages with ribbon marker.",
+    image: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id: 5,
+    name: "Tortoiseshell Classic Sunglasses",
+    category: "Fashion",
+    price: 449,
+    desc: "UV400 polarized lenses with lightweight acetate frame.",
+    image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id: 6,
+    name: "Warm Ambient Table Lamp",
+    category: "Home",
+    price: 799,
+    desc: "Soft warm-white glow designed for calm evenings.",
+    image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=80"
   }
+];
 
-  // AUTOMATIC COPYRIGHT YEAR
-  const year = document.getElementById("year");
+let bag = [];
 
-  if (year) {
-    year.textContent = new Date().getFullYear();
-  }
+const productGrid = document.getElementById("productGrid");
+const filterBtns = document.querySelectorAll(".filter-btn");
+const collectionCards = document.querySelectorAll(".collection-card");
+const bagDrawer = document.getElementById("bagDrawer");
+const bagBackdrop = document.getElementById("bagBackdrop");
+const bagItemsEl = document.getElementById("bagItems");
+const bagCountEl = document.getElementById("bagCount");
+const bagTotalEl = document.getElementById("bagTotal");
 
+const checkoutModal = document.getElementById("checkoutModal");
+const checkoutFormStep = document.getElementById("checkoutFormStep");
+const checkoutSuccessStep = document.getElementById("checkoutSuccessStep");
+const orderForm = document.getElementById("orderForm");
+const orderSummaryText = document.getElementById("orderSummaryText");
+
+// Render Products
+function renderProducts(category = "All") {
+  const filtered = category === "All"
+    ? products
+    : products.filter(p => p.category === category);
+
+  productGrid.innerHTML = filtered.map(item => `
+    <article class="product-card">
+      <div class="product-img">
+        <img src="${item.image}" alt="${item.name}" loading="lazy" />
+      </div>
+      <div class="product-info">
+        <span class="product-cat">${item.category}</span>
+        <h3 class="product-title">${item.name}</h3>
+        <p class="product-desc">${item.desc}</p>
+        <div class="product-bottom">
+          <span class="product-price">&#8377;${item.price}</span>
+          <button class="add-btn" onclick="addToBag(${item.id})">Add to Bag</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+// Filter Buttons
+filterBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    filterBtns.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderProducts(btn.dataset.category);
+  });
 });
+
+// Clicking Collection Cards jumps to Catalog & filters
+collectionCards.forEach(card => {
+  card.addEventListener("click", () => {
+    const cat = card.dataset.filter;
+    filterBtns.forEach(b => {
+      b.classList.toggle("active", b.dataset.category === cat);
+    });
+    renderProducts(cat);
+    document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+  });
+});
+
+// Bag Functions
+function addToBag(id) {
+  const product = products.find(p => p.id === id);
+  const existing = bag.find(item => item.id === id);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    bag.push({ ...product, qty: 1 });
+  }
+  updateBagUI();
+  openBag();
+}
+
+function removeFromBag(id) {
+  bag = bag.filter(item => item.id !== id);
+  updateBagUI();
+}
+
+function updateBagUI() {
+  const totalCount = bag.reduce((sum, item) => sum + item.qty, 0);
+  const totalAmount = bag.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+  bagCountEl.textContent = totalCount;
+  bagTotalEl.textContent = `₹${totalAmount}`;
+
+  if (bag.length === 0) {
+    bagItemsEl.innerHTML = `<p class="empty-msg">Your bag is currently empty. Take your time exploring.</p>`;
+    return;
+  }
+
+  bagItemsEl.innerHTML = bag.map(item => `
+    <div class="bag-item">
+      <div>
+        <div class="bag-item-title">${item.name}</div>
+        <div class="bag-item-meta">Qty: ${item.qty} &times; &#8377;${item.price}</div>
+      </div>
+      <button class="remove-item" onclick="removeFromBag(${item.id})">Remove</button>
+    </div>
+  `).join("");
+}
+
+function openBag() {
+  bagDrawer.classList.add("open");
+  bagBackdrop.classList.add("open");
+}
+
+function closeBag() {
+  bagDrawer.classList.remove("open");
+  bagBackdrop.classList.remove("open");
+}
+
+document.getElementById("openBagBtn").addEventListener("click", openBag);
+document.getElementById("closeBagBtn").addEventListener("click", closeBag);
+bagBackdrop.addEventListener("click", closeBag);
+
+// Mobile Menu Toggle
+document.getElementById("menuToggle").addEventListener("click", () => {
+  document.getElementById("navLinks").classList.toggle("show");
+});
+
+// In-Site Checkout Modal
+document.getElementById("openCheckoutBtn").addEventListener("click", () => {
+  if (bag.length === 0) {
+    alert("Please add at least one item to your bag first.");
+    return;
+  }
+  closeBag();
+  checkoutFormStep.style.display = "block";
+  checkoutSuccessStep.style.display = "none";
+  checkoutModal.classList.add("open");
+});
+
+document.getElementById("closeCheckoutBtn").addEventListener("click", () => {
+  checkoutModal.classList.remove("open");
+});
+
+orderForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = document.getElementById("custName").value.trim();
+  const total = bag.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const payment = document.getElementById("paymentMode").value;
+  const orderId = "ZV" + Math.floor(100000 + Math.random() * 900000);
+
+  orderSummaryText.innerHTML = `
+    Thank you, <strong>${name}</strong>.<br>
+    Order Reference: <strong>#${orderId}</strong><br>
+    Total Amount: <strong>&#8377;${total}</strong> (${payment})<br><br>
+    We will confirm dispatch details shortly.
+  `;
+
+  checkoutFormStep.style.display = "none";
+  checkoutSuccessStep.style.display = "block";
+  bag = [];
+  updateBagUI();
+  orderForm.reset();
+});
+
+document.getElementById("doneOrderBtn").addEventListener("click", () => {
+  checkoutModal.classList.remove("open");
+});
+
+// Initial load
+renderProducts();
