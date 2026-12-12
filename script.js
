@@ -1,0 +1,177 @@
+
+/* =====================================
+   ZENVO — WEBSITE INTERACTIONS
+   ===================================== */
+
+// ELEMENTS
+const menuButton = document.getElementById("menuButton");
+const navigation = document.querySelector(".navigation");
+const cartButton = document.getElementById("cartButton");
+const cartCount = document.getElementById("cartCount");
+const searchButton = document.getElementById("searchButton");
+const toast = document.getElementById("toast");
+const productGrid = document.getElementById("productGrid");
+
+// INITIAL STATE
+let cartItems = 0;
+let toastTimer;
+
+// COPYRIGHT YEAR
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+// NOTIFICATION SYSTEM
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2800);
+}
+
+// MOBILE NAVIGATION
+if (menuButton && navigation) {
+  menuButton.addEventListener("click", () => {
+    navigation.classList.toggle("open");
+
+    const isOpen = navigation.classList.contains("open");
+
+    menuButton.textContent = isOpen ? "✕" : "☰";
+    menuButton.setAttribute(
+      "aria-expanded",
+      String(isOpen)
+    );
+  });
+}
+
+// CLOSE MOBILE MENU AFTER NAVIGATION
+document.querySelectorAll(".navigation a").forEach(link => {
+  link.addEventListener("click", () => {
+    navigation.classList.remove("open");
+    menuButton.textContent = "☰";
+    menuButton.setAttribute("aria-expanded", "false");
+  });
+});
+
+// SHOPPING BAG
+if (cartButton) {
+  cartButton.addEventListener("click", () => {
+
+    if (cartItems === 0) {
+      showToast("Your shopping bag is currently empty.");
+      return;
+    }
+
+    showToast(
+      "Your bag contains " + cartItems + " item(s)."
+    );
+  });
+}
+
+// SEARCH INTERACTION
+if (searchButton) {
+  searchButton.addEventListener("click", () => {
+    showToast(
+      "Our product search is coming with the first collection."
+    );
+  });
+}
+
+// CATEGORY SELECTION
+document.querySelectorAll("[data-category]").forEach(card => {
+
+  card.addEventListener("click", () => {
+
+    const category = card.dataset.category;
+
+    showToast(
+      "Exploring " + category + ". Our collection is coming soon."
+    );
+
+  });
+
+});
+
+// PRODUCT DISPLAY
+function renderProducts(products = []) {
+
+  if (!productGrid) return;
+
+  if (products.length === 0) {
+
+    productGrid.innerHTML = `
+      <div class="empty-products">
+        <p>THE COLLECTION IS TAKING SHAPE</p>
+        <h3>Something thoughtful is coming.</h3>
+        <span>
+          Our first collection is being carefully selected.
+        </span>
+      </div>
+    `;
+
+    return;
+  }
+
+  productGrid.innerHTML = products.map(product => {
+
+    return `
+      <article class="product-card">
+
+        <img
+          src="${escapeHTML(product.image)}"
+          alt="${escapeHTML(product.name)}"
+          loading="lazy"
+        >
+
+        <div class="product-info">
+
+          <p>${escapeHTML(product.category)}</p>
+
+          <h3>${escapeHTML(product.name)}</h3>
+
+          <p>${escapeHTML(product.description)}</p>
+
+          <div class="product-price">
+            ₹${Number(product.price).toLocaleString("en-IN")}
+          </div>
+
+          <button
+            class="primary-button"
+            type="button"
+            disabled
+            aria-label="Purchasing is not yet available"
+          >
+            Coming soon
+          </button>
+
+        </div>
+
+      </article>
+    `;
+
+  }).join("");
+
+}
+
+// BASIC HTML ESCAPING FOR PRODUCT DATA
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => {
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    };
+
+    return entities[character];
+  });
+}
+
+// INITIAL WEBSITE STATE
+renderProducts();
+
+console.log("ZENVO storefront initialized successfully.");
